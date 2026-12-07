@@ -31,6 +31,13 @@
    运行时缺 assets 的回退下载 URL（`src/assets.rs`）仍指向上游 Release。
 2. **删除 `.github/workflows/`**（CI.yml / release.yml / rust-clippy.yml）：
    上游 CI 引用其自身 runner 与 secrets，在本仓库只会持续红叉。
+3. **`assets/jaka/` 只保留 A5 型号**（`jaka_a5.urdf` + `meshes/jaka_a5_meshes/`，
+   ~7.9MB；上游含 21 个型号约 124MB）：本仓库服务于 jaka-arm-workbench
+   （JAKA A5 工作台），其余型号的 URDF/mesh 需要者从上游
+   [assets](https://github.com/Robot-Exp-Platform/libjaka-rs/tree/main/assets) 获取，
+   放回本目录即可按型号名加载。删除已通过完整构建 + 单测验证
+   （`cargo +nightly build --release --examples --features vision_cv` OK；
+   143 passed / 0 failed，与删除前一致）。
 
 ## 与主仓的引用关系
 
